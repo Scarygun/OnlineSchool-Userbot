@@ -58,7 +58,8 @@ def certificate_subjects_keyboard(user_id: int) -> InlineKeyboardMarkup:
              InlineKeyboardButton(text=get_text(user_id, "cert_physics"), callback_data="cert_cert_physics")],
             [InlineKeyboardButton(text=get_text(user_id, "cert_chemistry"), callback_data="cert_cert_chemistry"),
              InlineKeyboardButton(text=get_text(user_id, "cert_biology"), callback_data="cert_cert_biology")],
-            [InlineKeyboardButton(text=get_text(user_id, "cert_history"), callback_data="cert_cert_history")],
+            [InlineKeyboardButton(text=get_text(user_id, "cert_history"), callback_data="cert_cert_history"),
+             InlineKeyboardButton(text=get_text(user_id, "cert_informatics"), callback_data="cert_cert_informatics")],
             [InlineKeyboardButton(text=get_text(user_id, "btn_back_main"), callback_data="menu_main")]
         ]
     )
