@@ -192,9 +192,34 @@ TEXTS = {
     }
 }
 
+# Keep bot copy aligned with the bundled website content, without runtime coupling.
+from catalog import CONTENT
+for code, content in CONTENT.items():
+    for i in range(1, 9):
+        TEXTS[code][f'faq_q{i}'] = content['faq'][f'q{i}']
+        TEXTS[code][f'faq_a{i}'] = content['faq'][f'a{i}']
+    for key, amount in [('national', '299 000'), ('languages', '329 000'), ('youth', '229 000')]:
+        formatted = content['courses']['price_from'].replace('{{price}}', amount)
+        TEXTS[code]['faq_a3'] = TEXTS[code]['faq_a3'].replace('{{' + key + '}}', formatted)
+    TEXTS[code]['btn_courses'] = content['courses']['tab_languages']
+    TEXTS[code]['btn_cert'] = content['courses']['tab_national']
+    TEXTS[code]['btn_youth'] = content['courses']['tab_youth']
+    TEXTS[code]['btn_apply'] = content['register']['application_title']
+    TEXTS[code]['contact_info'] = content['contact']['title'] + '\n\n📞 +998 94 770 67 90\n📧 info@onlineschool-edu.uz\nTelegram: @onlineschooledu\nBot: @onlineschooledubot'
+    TEXTS[code]['reg_error'] = content['register']['error']
+    TEXTS[code]['reg_success'] = content['register']['success']
+
+TEXTS['uz'].update(reg_consent='Arizangizni ko‘rib chiqish va bog‘lanish uchun ism va telefoningiz mas’ullarga yuboriladi. Voyaga yetmaganlar uchun ota-ona yoki qonuniy vakil ariza yuborishi kerak. Rozimisiz?', btn_consent='Roziman, ariza topshirish', reg_name_error='Ismingizni matn bilan kiriting (100 belgigacha).', reg_phone_error='Telefonni to‘liq kiriting: +998 90 123 45 67.')
+TEXTS['en'].update(reg_consent='Your name and phone will be sent to the school team to process your application. A parent or legal guardian should apply for a minor. Do you agree?', btn_consent='I agree, apply', reg_name_error='Enter your name as text (up to 100 characters).', reg_phone_error='Enter a complete phone number: +998 90 123 45 67.')
+TEXTS['ru'].update(reg_consent='Имя и телефон будут переданы сотрудникам школы для обработки заявки. За несовершеннолетнего заявку подаёт родитель или законный представитель. Вы согласны?', btn_consent='Согласен, подать заявку', reg_name_error='Введите имя текстом (до 100 символов).', reg_phone_error='Введите полный номер: +998 90 123 45 67.')
+
+
 def get_text(user_id: int, key: str, **kwargs) -> str:
-    lang = user_langs.get(user_id, "uz")
-    text = TEXTS.get(lang, TEXTS["uz"]).get(key, key)
-    if kwargs:
-        text = text.format(**kwargs)
-    return text
+    lang = user_langs.get(user_id, 'uz')
+    text = TEXTS.get(lang, TEXTS['uz']).get(key, key)
+    return text.format(**kwargs) if kwargs else text
+
+for values in TEXTS.values():
+    for key in list(values):
+        if key.startswith(('course_', 'cert_')) or key in {'reg_last_name', 'reg_age', 'reg_age_error', 'reg_username'}:
+            values.pop(key, None)
